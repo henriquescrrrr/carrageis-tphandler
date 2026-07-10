@@ -1,0 +1,89 @@
+name: TPHandler
+version: '${project.version}'
+main: pt.henrique.tphandler.TPHandler
+api-version: '1.21'
+description: Professional teleport management plugin with warmup, dual economy (MultiBank/Vault), CombatLog and DeathChest integration.
+author: Henrique
+depend: []
+softdepend:
+  - Vault
+  - CombatLog
+  - MultiBank
+  - DeathChest
+  - PlayerSettings
+
+commands:
+  tphandler:
+    description: TPHandler admin commands and /tph dc for death chest teleport
+    usage: /<command> <reload|dc>
+    aliases: [tph]
+  home:
+    description: Teleport to your home
+    usage: /<command>
+    permission: tphandler.home
+  sethome:
+    description: Set your home location
+    usage: /<command>
+    permission: tphandler.sethome
+  delhome:
+    description: Delete your home location
+    usage: /<command>
+    permission: tphandler.delhome
+  tpa:
+    description: Send a teleport request to a player
+    usage: /<command> <player|cancel>
+    permission: tphandler.tpa
+  tpcancel:
+    description: Cancel your active teleport request
+    usage: /<command>
+    permission: tphandler.tpa
+  tpaccept:
+    description: Accept a pending teleport request
+    usage: /<command>
+    permission: tphandler.tpaccept
+  tpdeny:
+    description: Deny a pending teleport request
+    usage: /<command>
+    permission: tphandler.tpdeny
+  deathchest:
+    description: Teleport to your death chest
+    usage: /<command> tp
+    permission: tphandler.deathchest
+
+permissions:
+  tphandler.admin:
+    description: Access to /tphandler admin commands
+    default: op
+  tphandler.home:
+    description: Allows /home
+    default: true
+  tphandler.sethome:
+    description: Allows /sethome
+    default: true
+  tphandler.delhome:
+    description: Allows /delhome
+    default: true
+  tphandler.tpa:
+    description: Allows /tpa
+    default: true
+  tphandler.tpaccept:
+    description: Allows /tpaccept
+    default: true
+  tphandler.tpdeny:
+    description: Allows /tpdeny
+    default: true
+  tphandler.deathchest:
+    description: Allows /deathchest tp and /tph dc
+    default: true
+  tphandler.bypass.warmup:
+    description: Bypass teleport warmup
+    default: op
+  tphandler.bypass.cost:
+    description: Bypass teleport costs (including death chest)
+    default: op
+  tphandler.bypass.combat:
+    description: Bypass combat checks
+    default: op
+  tphandler.bypass.cooldown:
+    description: Bypass tpa cooldown
+    default: op

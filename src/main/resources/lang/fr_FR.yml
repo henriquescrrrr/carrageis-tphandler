@@ -1,0 +1,88 @@
+# TPHandler French (fr_FR) Messages
+prefix: "&8[&bTPHandler&8] &r"
+
+# Général
+no-permission: "&cVous n'avez pas la permission d'utiliser cette commande."
+player-only: "&cSeuls les joueurs peuvent utiliser cette commande."
+player-not-found: "&cLe joueur &e{player} &cn'a pas été trouvé ou est hors ligne."
+self-target: "&cVous ne pouvez pas vous téléporter vers vous-même."
+unknown-error: "&cUne erreur est survenue. Veuillez réessayer."
+
+# Admin
+reload-success: "&aConfiguration et fichiers de langue rechargés avec succès."
+reload-usage: "&7Utilisation : &e/tphandler reload"
+
+# Économie
+not-enough-money: "&cVous n'avez pas assez d'argent ! Vous avez besoin de &e{cost}&c."
+
+# Combat
+combat-blocked: "&cVous ne pouvez pas vous téléporter en combat ! &7(&e{seconds}s &7restant)"
+combat-blocked-no-time: "&cVous ne pouvez pas vous téléporter en combat !"
+combat-cancel: "&cTéléportation annulée ! Vous êtes entré en combat."
+combat-target-blocked: "&cImpossible d'accepter : vous êtes en combat ! &7(&e{seconds}s &7restant)"
+combat-target-cancel: "&cTéléportation annulée ! La cible est entrée en combat."
+
+# Warmup
+warmup-start: "&aTéléportation dans &e{time}s&a. Ne bougez pas !"
+warmup-cancel-feedback: "&c✗ {reason}"
+warmup-cancelled-moved: "&cTéléportation annulée ! Vous avez bougé."
+warmup-cancelled-damage: "&cTéléportation annulée ! Vous avez subi des dégâts."
+warmup-cancelled-combat: "&cTéléportation annulée ! Vous êtes entré en combat."
+warmup-cancelled-target-offline: "&cTéléportation annulée ! La cible s'est déconnectée."
+warmup-cancelled-target-combat: "&cTéléportation annulée ! La cible est entrée en combat."
+warmup-countdown: "&eTéléportation dans &b{time}s&e..."
+warmup-teleported: "&aTéléporté avec succès !"
+
+# Home
+no-home-set: "&cVous n'avez pas encore défini de home ! Utilisez &e/sethome&c."
+sethome-success: "&aHome défini avec succès !"
+sethome-charged: "&aHome défini ! Vous avez été facturé &e{cost}&a. (Définitions gratuites utilisées : &e{used}/{max}&a)"
+sethome-free: "&aHome défini ! &7(Définition gratuite &e{used}/{max}&7)"
+sethome-not-enough-money: "&cVous avez utilisé vos &e{max} &cdéfinitions de home gratuites. Définir un nouveau home coûte &e{cost}&c."
+delhome-success: "&aHome supprimé avec succès !"
+delhome-no-home: "&cVous n'avez pas de home à supprimer."
+home-world-not-found: "&cLe monde où se trouvait votre home n'existe plus !"
+
+# TPA
+tpa-sent: "&aDemande de téléportation envoyée à &e{player}&a."
+tpa-request-sent: "&aDemande de téléportation envoyée à &e{player}&a. Une fois acceptée, &ene bougez pas !"
+tpa-received: "&e{player} &aveut se téléporter vers vous !\n&7Tapez &a/tpaccept &7pour accepter ou &c/tpdeny &7pour refuser.\n&7La demande expire dans &e{timeout}s&7."
+tpa-timeout: "&cLa demande de téléportation avec &e{player} &ca expiré."
+tpa-timeout-target: "&cLa demande de téléportation de &e{player} &ca expiré."
+tpa-denied: "&cVous avez refusé la demande de téléportation de &e{player}&c."
+tpa-denied-sender: "&c{player} a refusé votre demande de téléportation."
+tpa-accepted: "&aVous avez accepté la demande de téléportation de &e{player}&a."
+tpa-accepted-sender: "&e{player} &aa accepté votre demande de téléportation ! Téléportation..."
+tpa-accept-countdown-requester: "&e{player} &aa accepté ! Téléportation bientôt..."
+tpa-accept-countdown-bar: "&eTéléportation de &b{player} &evers vous dans &b{time}s"
+warmup-bar-requester: "&eTéléportation dans &b{time}s &e— &cne bougez pas !"
+warmup-bar-target: "&7{player} &7se téléporte vers vous dans &f{time}s"
+tpa-cost-charged: "&aVous avez été facturé &e{cost} &apour la téléportation."
+tpa-refunded: "&aRemboursé &e{amount} &asur votre compte."
+tpa-cancelled-moved: "&cTéléportation annulée — vous avez bougé ! L'argent a été remboursé."
+tpa-cancelled-other-moved: "&c{player} &ca bougé — téléportation annulée."
+tpa-cancelled-by-you: "&7Vous avez annulé la demande de téléportation. Argent remboursé."
+tpa-cancelled-by-requester: "&7{player} &7a annulé la demande de téléportation."
+tpa-cannot-cancel-now: "&cTrop tard pour annuler — la téléportation est déjà en cours."
+tpa-no-active-request: "&cVous n'avez pas de demande de téléportation active à annuler."
+tpa-no-pending: "&cVous n'avez pas de demandes de téléportation en attente."
+tpa-already-pending: "&cVous avez déjà une demande sortante en attente. Attendez qu'elle expire."
+tpa-cooldown: "&cVeuillez patienter &e{seconds}s &cavant d'envoyer une autre demande."
+tpa-cannot-afford: "&cVous n'avez pas les moyens pour cette téléportation ! Coût : &e{cost}&c."
+tpa-target-cannot-accept: "&cLa cible ne peut pas accepter la téléportation en ce moment."
+tpa-target-busy: "&e{player} &ca déjà une demande de téléportation en attente. Réessayez bientôt."
+
+# Téléportation DeathChest
+deathchest-offer: "&6☠ &eVous êtes mort ! Se téléporter vers votre &6DeathChest &epour &a{cost}&e ? Utilisez &a{command}&e."
+deathchest-available: "&aVotre téléportation vers le DeathChest est maintenant disponible ! Utilisez &e{command} &a(expire dans &e{minutes} min&a)."
+deathchest-teleported: "&aTéléporté vers votre DeathChest !"
+deathchest-cost-charged: "&aVous avez été facturé &e{cost} &apour la téléportation vers le DeathChest."
+deathchest-cannot-afford: "&cVous n'avez pas les moyens pour la téléportation vers le DeathChest ! Coût : &e{cost}&c."
+deathchest-no-offer: "&cVous n'avez pas d'offre de téléportation vers le DeathChest en attente."
+deathchest-already-used: "&cVous avez déjà utilisé votre téléportation vers le DeathChest."
+deathchest-expired: "&cVotre offre de téléportation vers le DeathChest a expiré."
+deathchest-not-yet: "&cLa téléportation vers le DeathChest n'est pas encore disponible ! Attendez &e{seconds}s&c."
+deathchest-gone: "&cVotre DeathChest n'existe plus !"
+deathchest-no-chest: "&7Aucun DeathChest n'a été trouvé pour vous."
+deathchest-disabled: "&cLa fonctionnalité de téléportation vers le DeathChest n'est pas disponible."
+

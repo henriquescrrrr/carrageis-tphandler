@@ -1,0 +1,87 @@
+# TPHandler Portuguese (pt_PT) Messages
+prefix: "&8[&bTPHandler&8] &r"
+
+# Geral
+no-permission: "&cNão tens permissão para usar este comando."
+player-only: "&cApenas jogadores podem usar este comando."
+player-not-found: "&cO jogador &e{player} &cnão foi encontrado ou está offline."
+self-target: "&cNão te podes teletransportar para ti próprio."
+unknown-error: "&cOcorreu um erro. Tenta novamente."
+
+# Admin
+reload-success: "&aConfiguração e ficheiros de idioma recarregados com sucesso."
+reload-usage: "&7Uso: &e/tphandler reload"
+
+# Economia
+not-enough-money: "&cNão tens dinheiro suficiente! Precisas de &e{cost}&c."
+
+# Combate
+combat-blocked: "&cNão podes teletransportar-te enquanto estás em combate! &7(&e{seconds}s &7restantes)"
+combat-blocked-no-time: "&cNão podes teletransportar-te enquanto estás em combate!"
+combat-cancel: "&cTeletransporte cancelado! Entraste em combate."
+combat-target-blocked: "&cNão é possível aceitar: estás em combate! &7(&e{seconds}s &7restantes)"
+combat-target-cancel: "&cTeletransporte cancelado! O alvo entrou em combate."
+
+# Warmup
+warmup-start: "&aTeletransporte a iniciar em &e{time}s&a. Não te mexas!"
+warmup-cancel-feedback: "&c✗ {reason}"
+warmup-cancelled-moved: "&cTeletransporte cancelado! Moveste-te."
+warmup-cancelled-damage: "&cTeletransporte cancelado! Sofreste dano."
+warmup-cancelled-combat: "&cTeletransporte cancelado! Entraste em combate."
+warmup-cancelled-target-offline: "&cTeletransporte cancelado! O alvo ficou offline."
+warmup-cancelled-target-combat: "&cTeletransporte cancelado! O alvo entrou em combate."
+warmup-countdown: "&eTeletransporte em &b{time}s&e..."
+warmup-teleported: "&aTeletransportado com sucesso!"
+
+# Home
+no-home-set: "&cAinda não definiste uma home! Usa &e/sethome&c."
+sethome-success: "&aHome definida com sucesso!"
+sethome-charged: "&aHome definida! Foram-te cobrados &e{cost}&a. &7(Definições gratuitas usadas: &e{used}/{max}&7)"
+sethome-free: "&aHome definida! &7(Definição gratuita &e{used}/{max}&7)"
+sethome-not-enough-money: "&cJá usaste as &e{max} &cdefinições de home gratuitas. Definir uma nova home custa &e{cost}&c."
+delhome-success: "&aHome removida com sucesso!"
+delhome-no-home: "&cNão tens nenhuma home para remover."
+home-world-not-found: "&cO mundo onde a tua home estava já não existe!"
+
+# TPA
+tpa-sent: "&aPedido de teletransporte enviado para &e{player}&a."
+tpa-request-sent: "&aPedido de teletransporte enviado a &e{player}&a. Quando aceitar, &enão te mexas!"
+tpa-received: "&e{player} &aquer teletransportar-se para ti!\n&7Escreve &a/tpaccept &7para aceitar ou &c/tpdeny &7para recusar.\n&7O pedido expira em &e{timeout}s&7."
+tpa-timeout: "&cO pedido de teletransporte com &e{player} &cexpirou."
+tpa-timeout-target: "&cO pedido de teletransporte de &e{player} &cexpirou."
+tpa-denied: "&cRecusaste o pedido de teletransporte de &e{player}&c."
+tpa-denied-sender: "&c{player} recusou o teu pedido de teletransporte."
+tpa-accepted: "&aAceitaste o pedido de teletransporte de &e{player}&a."
+tpa-accepted-sender: "&e{player} &aaceitou o teu pedido de teletransporte! A iniciar teletransporte..."
+tpa-accept-countdown-requester: "&e{player} &aaceitou! A teleportar em breve..."
+tpa-accept-countdown-bar: "&eA teleportar &b{player} &epara ti em &b{time}s"
+warmup-bar-requester: "&eA teleportar em &b{time}s &e— &cnão te mexas!"
+warmup-bar-target: "&7{player} &7vai teleportar-se para ti em &f{time}s"
+tpa-cost-charged: "&aForam-te cobrados &e{cost} &apelo teletransporte."
+tpa-refunded: "&aDevolvidos &e{amount} &aà tua conta."
+tpa-cancelled-moved: "&cTeleporte cancelado — mexeste-te! O dinheiro foi devolvido."
+tpa-cancelled-other-moved: "&c{player} &cmexeu-se — teleporte cancelado."
+tpa-cancelled-by-you: "&7Cancelaste o pedido de teleporte. Dinheiro devolvido."
+tpa-cancelled-by-requester: "&7{player} &7cancelou o pedido de teleporte."
+tpa-cannot-cancel-now: "&cTarde demais para cancelar — o teleporte já está a acontecer."
+tpa-no-active-request: "&cNão tens nenhum pedido de teleporte ativo para cancelar."
+tpa-no-pending: "&cNão tens pedidos de teletransporte pendentes."
+tpa-already-pending: "&cJá tens um pedido pendente. Espera que expire."
+tpa-cooldown: "&cEspera &e{seconds}s &cantes de enviares outro pedido de teletransporte."
+tpa-cannot-afford: "&cNão tens dinheiro suficiente para este teletransporte! Custo: &e{cost}&c."
+tpa-target-cannot-accept: "&cO alvo não pode aceitar o teletransporte neste momento."
+tpa-target-busy: "&e{player} &cjá tem um pedido de teletransporte pendente. Tenta novamente daqui a pouco."
+
+# Teletransporte DeathChest
+deathchest-offer: "&6☠ &eMorreste! Teletransportar para o teu &6DeathChest &epor &a{cost}&e? Usa &a{command}&e."
+deathchest-available: "&aO teu teletransporte para o DeathChest já está disponível! Usa &e{command} &a(expira em &e{minutes} min&a)."
+deathchest-teleported: "&aTeletransportado para o teu DeathChest!"
+deathchest-cost-charged: "&aForam-te cobrados &e{cost} &apelo teletransporte para o DeathChest."
+deathchest-cannot-afford: "&cNão tens dinheiro suficiente para o teletransporte ao DeathChest! Custo: &e{cost}&c."
+deathchest-no-offer: "&cNão tens nenhuma oferta pendente de teletransporte ao DeathChest."
+deathchest-already-used: "&cJá usaste o teu teletransporte para o DeathChest."
+deathchest-expired: "&cA tua oferta de teletransporte ao DeathChest expirou."
+deathchest-not-yet: "&cTeletransporte ao DeathChest ainda não está disponível! Espera &e{seconds}s&c."
+deathchest-gone: "&cO teu DeathChest já não existe!"
+deathchest-no-chest: "&7Não foi encontrado nenhum DeathChest para ti."
+deathchest-disabled: "&cA funcionalidade de teletransporte ao DeathChest não está disponível."

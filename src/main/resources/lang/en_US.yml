@@ -1,0 +1,87 @@
+# TPHandler English (en_US) Messages
+prefix: "&8[&bTPHandler&8] &r"
+
+# General
+no-permission: "&cYou don't have permission to use this command."
+player-only: "&cOnly players can use this command."
+player-not-found: "&cPlayer &e{player} &cnot found or offline."
+self-target: "&cYou cannot teleport to yourself."
+unknown-error: "&cAn error occurred. Please try again."
+
+# Admin
+reload-success: "&aConfiguration and language files reloaded successfully."
+reload-usage: "&7Usage: &e/tphandler reload"
+
+# Economy
+not-enough-money: "&cYou don't have enough money! You need &e{cost}&c."
+
+# Combat
+combat-blocked: "&cYou cannot teleport while in combat! &7(&e{seconds}s &7remaining)"
+combat-blocked-no-time: "&cYou cannot teleport while in combat!"
+combat-cancel: "&cTeleport cancelled! You entered combat."
+combat-target-blocked: "&cCannot accept: you are currently in combat! &7(&e{seconds}s &7remaining)"
+combat-target-cancel: "&cTeleport cancelled! The target entered combat."
+
+# Warmup
+warmup-start: "&aTeleporting in &e{time}s&a. Don't move!"
+warmup-cancel-feedback: "&c✗ {reason}"
+warmup-cancelled-moved: "&cTeleport cancelled! You moved."
+warmup-cancelled-damage: "&cTeleport cancelled! You took damage."
+warmup-cancelled-combat: "&cTeleport cancelled! You entered combat."
+warmup-cancelled-target-offline: "&cTeleport cancelled! The target went offline."
+warmup-cancelled-target-combat: "&cTeleport cancelled! The target entered combat."
+warmup-countdown: "&eTeleporting in &b{time}s&e..."
+warmup-teleported: "&aTeleported successfully!"
+
+# Home
+no-home-set: "&cYou haven't set a home yet! Use &e/sethome&c."
+sethome-success: "&aHome set successfully!"
+sethome-charged: "&aHome set! You were charged &e{cost}&a. (Free sets used: &e{used}/{max}&a)"
+sethome-free: "&aHome set! &7(Free set &e{used}/{max}&7)"
+sethome-not-enough-money: "&cYou have used all &e{max} &cfree home sets. Setting a new home costs &e{cost}&c."
+delhome-success: "&aHome deleted successfully!"
+delhome-no-home: "&cYou don't have a home to delete."
+home-world-not-found: "&cThe world your home is in no longer exists!"
+
+# TPA
+tpa-sent: "&aTeleport request sent to &e{player}&a."
+tpa-request-sent: "&aTeleport request sent to &e{player}&a. Once they accept, &edon't move!"
+tpa-received: "&e{player} &awants to teleport to you!\n&7Type &a/tpaccept &7to accept or &c/tpdeny &7to deny.\n&7Request expires in &e{timeout}s&7."
+tpa-timeout: "&cTeleport request with &e{player} &chas expired."
+tpa-timeout-target: "&cTeleport request from &e{player} &chas expired."
+tpa-denied: "&cYou denied the teleport request from &e{player}&c."
+tpa-denied-sender: "&c{player} denied your teleport request."
+tpa-accepted: "&aYou accepted the teleport request from &e{player}&a."
+tpa-accepted-sender: "&e{player} &aaccepted your teleport request! Teleporting..."
+tpa-accept-countdown-requester: "&e{player} &aaccepted! Teleporting soon..."
+tpa-accept-countdown-bar: "&eTeleporting &b{player} &eto you in &b{time}s"
+warmup-bar-requester: "&eTeleporting in &b{time}s &e— &cdon't move!"
+warmup-bar-target: "&7{player} &7is teleporting to you in &f{time}s"
+tpa-cost-charged: "&aYou were charged &e{cost} &afor the teleport."
+tpa-refunded: "&aRefunded &e{amount} &ato your account."
+tpa-cancelled-moved: "&cTeleport cancelled — you moved! Your money was refunded."
+tpa-cancelled-other-moved: "&c{player} &cmoved — teleport cancelled."
+tpa-cancelled-by-you: "&7You cancelled the teleport request. Money refunded."
+tpa-cancelled-by-requester: "&7{player} &7cancelled the teleport request."
+tpa-cannot-cancel-now: "&cToo late to cancel — the teleport is already happening."
+tpa-no-active-request: "&cYou don't have an active teleport request to cancel."
+tpa-no-pending: "&cYou have no pending teleport requests."
+tpa-already-pending: "&cYou already have a pending outgoing request. Wait for it to expire."
+tpa-cooldown: "&cPlease wait &e{seconds}s &cbefore sending another teleport request."
+tpa-cannot-afford: "&cYou can't afford this teleport! Cost: &e{cost}&c."
+tpa-target-cannot-accept: "&cThe target cannot accept the teleport right now."
+tpa-target-busy: "&e{player} &calready has a pending teleport request. Try again shortly."
+
+# DeathChest Teleport
+deathchest-offer: "&6☠ &eYou died! Teleport to your &6DeathChest &efor &a{cost}&e? Use &a{command}&e."
+deathchest-available: "&aYour DeathChest teleport is now available! Use &e{command} &a(expires in &e{minutes} min&a)."
+deathchest-teleported: "&aTeleported to your DeathChest!"
+deathchest-cost-charged: "&aYou were charged &e{cost} &afor the DeathChest teleport."
+deathchest-cannot-afford: "&cYou can't afford the DeathChest teleport! Cost: &e{cost}&c."
+deathchest-no-offer: "&cYou have no pending DeathChest teleport offer."
+deathchest-already-used: "&cYou have already used your DeathChest teleport."
+deathchest-expired: "&cYour DeathChest teleport offer has expired."
+deathchest-not-yet: "&cDeathChest teleport not available yet! Wait &e{seconds}s&c."
+deathchest-gone: "&cYour DeathChest no longer exists!"
+deathchest-no-chest: "&7No DeathChest was found for you."
+deathchest-disabled: "&cDeathChest teleport feature is not available."

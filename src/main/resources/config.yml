@@ -1,0 +1,104 @@
+# TPHandler Configuration
+# Default language for messages. Bundled: pt_PT, en_US, fr_FR.
+# Per-player language (via the PlayerSettings plugin) overrides this when available.
+locale: "pt_PT"
+
+# ==================== Economy ====================
+# Dual economy support: MultiBank (primary) and Vault (fallback).
+# Mode: AUTO picks the first available provider from the priority list.
+#        MULTIBANK or VAULT forces a specific provider.
+economy:
+  mode: AUTO
+  priority: ["MULTIBANK", "VAULT"]
+  multibank:
+    required: false
+  vault:
+    required: false
+
+teleport:
+  warmup-seconds: 5
+  cancel-on-move: true
+  cancel-on-damage: true
+  cancel-on-combat: true
+  # BLOCK = cancel if player moves to a different block; EXACT = cancel on any position change
+  movement-strict: "BLOCK"
+  feedback:
+    # CHAT, ACTIONBAR, BOSSBAR, NONE
+    mode: "ACTIONBAR"
+    bossbar:
+      # BarColor: BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
+      color: "BLUE"
+      # BarStyle: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+      style: "SOLID"
+
+# Set to false to disable ALL bypass permissions (tphandler.bypass.*) even for OPs.
+# Useful when you want OP players to have the same experience as normal players.
+bypass:
+  enabled: true
+
+home:
+  enabled: true
+  sethome:
+    free-sets: 5
+    cost-after-free: 250.0
+
+tpa:
+  enabled: true
+  cost: 400.0
+  request-timeout-seconds: 60
+  cooldown-seconds: 10
+  # If true, charges on /tpa; refunds on deny/timeout. If false, charges on /tpaccept.
+  charge-on-request: false
+  refund-on-deny: true
+  # Countdown before warmup starts (after accept, before the requester must stand still)
+  accept-countdown-seconds: 3
+  # Warmup where the requester must stand still
+  warmup-seconds: 5
+  # Whether to show BossBar to both players during warmup
+  show-bossbar-both: true
+
+combatlog:
+  deny-if-in-combat: true
+  cancel-if-enters-combat-during-warmup: true
+  deny-tpaccept-if-target-in-combat: true
+  cancel-if-target-enters-combat-during-warmup: true
+
+# ==================== DeathChest Teleport ====================
+# Requires the DeathChest plugin. When a player dies and a death chest is created,
+# they are offered a paid one-time teleport back to their chest.
+deathchestTeleport:
+  enabled: true
+  # Cost in currency units (e.g. 2000.0 = 200000 cents for MultiBank)
+  cost: 2000.0
+  # How long the offer lasts after death (minutes)
+  offerExpiryMinutes: 20
+  # Delay after death before the teleport becomes usable (seconds)
+  postDeathWaitSeconds: 60
+  # If true, sends a message when no death chest is found
+  notifyNoChest: false
+  command:
+    # If true, registers /deathchest tp (falls back to /tph dc on conflict)
+    preferDeathchestTp: true
+    # Fallback command if /deathchest conflicts with another plugin
+    fallbackCommand: "/tph dc"
+  bossbar:
+    enabled: true
+    # BarColor: BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
+    color: BLUE
+    # Update interval in ticks (20 ticks = 1 second)
+    updateTicks: 20
+    # Title template. {time} is replaced with remaining seconds.
+    title: "&eDeathChest TP available in &b{time}s"
+  restrictions:
+    # Require player to not be in combat (uses CombatLog integration).
+    # Kept true by default: the death-chest teleport is instant (warmupSeconds: 0),
+    # so leaving this false lets a tagged player escape combat with one click.
+    requireNotInCombat: true
+    # Warmup seconds for the death chest teleport (0 = instant)
+    warmupSeconds: 0
+    # Cancel teleport if player moves during warmup
+    cancelOnMove: false
+
+storage:
+  # SQLite database file name (stored in plugin data folder)
+  database: "tphandler.db"
