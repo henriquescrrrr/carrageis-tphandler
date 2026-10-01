@@ -278,6 +278,7 @@ public class TpaManager implements Listener {
 
         if (requester == null || !requester.isOnline()) {
             session.setState(TpaState.CANCELLED);
+            refundIfCharged(session);
             removeSession(session);
             return;
         }
@@ -289,8 +290,18 @@ public class TpaManager implements Listener {
             return;
         }
 
-        // Teleport requester to target's current location
-        requester.teleport(target.getLocation());
+        // Teleport requester to target's current location.
+        // teleport() returns false when another plugin cancelled PlayerTeleportEvent
+        // (a claim refusing the destination) or the destination could not be loaded.
+        // The requester has already paid at this point, so a refused teleport has to
+        // refund rather than report success.
+        if (!requester.teleport(target.getLocation())) {
+            plugin.getLangManager().send(requester, "teleport-failed");
+            session.setState(TpaState.CANCELLED);
+            refundIfCharged(session);
+            removeSession(session);
+            return;
+        }
         session.setState(TpaState.COMPLETED);
 
         plugin.getLangManager().send(requester, "warmup-teleported");

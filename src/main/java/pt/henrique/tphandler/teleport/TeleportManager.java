@@ -12,6 +12,7 @@ import pt.henrique.tphandler.TPHandler;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 /**
  * Central manager for all teleportation warmups and execution.
@@ -47,13 +48,28 @@ public class TeleportManager implements Listener {
      * Start a warmup to teleport a player to a fixed location (e.g. /home).
      */
     public void startWarmup(Player player, Location destination, TeleportType type) {
-        startWarmup(player, null, destination, type);
+        startWarmup(player, null, destination, type, null);
     }
 
     /**
      * Start a warmup to teleport a player to another player (e.g. TPA).
      */
     public void startWarmup(Player player, UUID targetPlayerUuid, Location destination, TeleportType type) {
+        startWarmup(player, targetPlayerUuid, destination, type, null);
+    }
+
+    /**
+     * Start a warmup and report the outcome to the caller.
+     *
+     * @param outcome called on the main thread with {@code true} only when the player
+     *                actually arrived, and {@code false} when the warmup was cancelled
+     *                or {@link Player#teleport(Location)} refused (another plugin
+     *                cancelled {@code PlayerTeleportEvent}, or the destination could
+     *                not be loaded). Callers that charged for the teleport must refund
+     *                on {@code false}. May be null.
+     */
+    public void startWarmup(Player player, UUID targetPlayerUuid, Location destination, TeleportType type,
+                            Consumer<Boolean> outcome) {
         UUID uuid = player.getUniqueId();
 
         // Cancel any existing warmup
@@ -73,7 +89,10 @@ public class TeleportManager implements Listener {
                 (warmup) -> {
                     activeWarmups.remove(uuid);
                     Player p = Bukkit.getPlayer(uuid);
-                    if (p == null || !p.isOnline()) return;
+                    if (p == null || !p.isOnline()) {
+                        report(outcome, false);
+                        return;
+                    }
 
                     Location dest = warmup.getDestination();
                     // For TPA, get current location of target
@@ -81,13 +100,19 @@ public class TeleportManager implements Listener {
                         Player target = Bukkit.getPlayer(warmup.getTargetPlayerUuid());
                         if (target == null || !target.isOnline()) {
                             plugin.getLangManager().send(p, "warmup-cancelled-target-offline");
+                            report(outcome, false);
                             return;
                         }
                         dest = target.getLocation();
                     }
 
-                    p.teleport(dest);
-                    plugin.getLangManager().send(p, "warmup-teleported");
+                    // teleport() returns false when PlayerTeleportEvent was cancelled
+                    // (a claim plugin refusing the destination, for instance) or the
+                    // destination chunk could not be loaded. Reporting success here
+                    // would tell a paying player they arrived when they did not.
+                    boolean teleported = p.teleport(dest);
+                    plugin.getLangManager().send(p, teleported ? "warmup-teleported" : "teleport-failed");
+                    report(outcome, teleported);
                 },
                 // On cancel
                 (warmup) -> {
@@ -96,11 +121,16 @@ public class TeleportManager implements Listener {
                     if (p != null && p.isOnline() && warmup.getCancelReason() != null) {
                         warmup.sendCancelFeedback(p, warmup.getCancelReason());
                     }
+                    report(outcome, false);
                 }
         );
 
         activeWarmups.put(uuid, task);
         task.start();
+    }
+
+    private static void report(Consumer<Boolean> outcome, boolean success) {
+        if (outcome != null) outcome.accept(success);
     }
 
     /**

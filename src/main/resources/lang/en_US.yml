@@ -32,6 +32,7 @@ warmup-cancelled-target-offline: "&cTeleport cancelled! The target went offline.
 warmup-cancelled-target-combat: "&cTeleport cancelled! The target entered combat."
 warmup-countdown: "&eTeleporting in &b{time}s&e..."
 warmup-teleported: "&aTeleported successfully!"
+teleport-failed: "&cTeleport failed. The destination refused it."
 
 # Home
 no-home-set: "&cYou haven't set a home yet! Use &e/sethome&c."
@@ -77,6 +78,7 @@ deathchest-offer: "&6☠ &eYou died! Teleport to your &6DeathChest &efor &a{cost
 deathchest-available: "&aYour DeathChest teleport is now available! Use &e{command} &a(expires in &e{minutes} min&a)."
 deathchest-teleported: "&aTeleported to your DeathChest!"
 deathchest-cost-charged: "&aYou were charged &e{cost} &afor the DeathChest teleport."
+deathchest-refunded: "&aRefunded &e{amount}&a. The DeathChest teleport did not happen."
 deathchest-cannot-afford: "&cYou can't afford the DeathChest teleport! Cost: &e{cost}&c."
 deathchest-no-offer: "&cYou have no pending DeathChest teleport offer."
 deathchest-already-used: "&cYou have already used your DeathChest teleport."

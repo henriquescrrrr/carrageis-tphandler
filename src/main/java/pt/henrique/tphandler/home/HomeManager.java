@@ -1,7 +1,6 @@
 package pt.henrique.tphandler.home;
 
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
 import pt.henrique.tphandler.TPHandler;
 import pt.henrique.tphandler.storage.DatabaseManager;
 
@@ -11,6 +10,11 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * Manages player homes with economy integration for set-home costs.
+ * <p>
+ * A player has exactly one home: {@code player_homes} is keyed by UUID and
+ * {@code setHome} is an INSERT OR REPLACE, so there is no per-player growth to
+ * bound. {@code home.sethome.free-sets} caps how many times it can be moved for
+ * free; every move after that is charged.
  */
 public class HomeManager {
 
@@ -22,7 +26,7 @@ public class HomeManager {
         this.db = plugin.getDatabaseManager();
     }
 
-    public CompletableFuture<Location> getHome(UUID uuid) {
+    public CompletableFuture<DatabaseManager.HomeRecord> getHome(UUID uuid) {
         return db.getHome(uuid);
     }
 
@@ -31,50 +35,30 @@ public class HomeManager {
     }
 
     /**
-     * Attempt to set a player's home. Handles economy charges and free-set counting.
-     * Returns a CompletableFuture with a result message key, or null on success.
+     * Work out what a set-home would cost this player, without writing anything.
+     * <p>
+     * Deciding and committing are deliberately separate: the decision is a DB read
+     * on the DB thread, the charge has to happen on the main thread, and the write
+     * must only happen once the charge succeeded. Doing all three in one chain
+     * wrote the home first and charged afterwards, so a withdrawal that failed in
+     * the gap (the balance moved between the check and the charge) left the player
+     * with a free home and a "not enough money" message.
      */
-    public CompletableFuture<SetHomeResult> setHome(Player player) {
-        UUID uuid = player.getUniqueId();
-        Location loc = player.getLocation();
+    public CompletableFuture<SetHomePlan> planSetHome(UUID uuid) {
         int freeSets = plugin.getConfig().getInt("home.sethome.free-sets", 5);
         double costAfterFree = plugin.getConfig().getDouble("home.sethome.cost-after-free", 250.0);
 
-        return db.getHomeSetCount(uuid).thenCompose(count -> {
-            if (count >= freeSets) {
-                // Must pay
-                if (plugin.hasBypass(player, "tphandler.bypass.cost")) {
-                    // Bypass cost
-                    return db.setHome(uuid, loc)
-                            .thenCompose(v -> db.incrementHomeSetCount(uuid))
-                            .thenApply(v -> new SetHomeResult(true, "sethome-success",
-                                    Map.of()));
-                }
-
-                if (!plugin.getEconomyManager().has(player, costAfterFree)) {
-                    return CompletableFuture.completedFuture(
-                            new SetHomeResult(false, "sethome-not-enough-money",
-                                    Map.of("max", String.valueOf(freeSets),
-                                            "cost", plugin.getEconomyManager().format(costAfterFree))));
-                }
-
-                // Withdraw must be on main thread for some economy plugins
-                return db.setHome(uuid, loc)
-                        .thenCompose(v -> db.incrementHomeSetCount(uuid))
-                        .thenApply(v -> new SetHomeResult(true, "sethome-charged",
-                                Map.of("cost", plugin.getEconomyManager().format(costAfterFree),
-                                        "used", String.valueOf(count + 1),
-                                        "max", String.valueOf(freeSets)),
-                                costAfterFree));
-            } else {
-                // Free
-                return db.setHome(uuid, loc)
-                        .thenCompose(v -> db.incrementHomeSetCount(uuid))
-                        .thenApply(v -> new SetHomeResult(true, "sethome-free",
-                                Map.of("used", String.valueOf(count + 1),
-                                        "max", String.valueOf(freeSets))));
-            }
+        return db.getHomeSetCount(uuid).thenApply(count -> {
+            boolean chargeable = count >= freeSets;
+            return new SetHomePlan(count, freeSets, chargeable ? costAfterFree : 0);
         });
+    }
+
+    /**
+     * Persist the home and count the set. Call only after any charge succeeded.
+     */
+    public CompletableFuture<Void> commitSetHome(UUID uuid, Location loc) {
+        return db.setHome(uuid, loc).thenCompose(v -> db.incrementHomeSetCount(uuid));
     }
 
     public CompletableFuture<Void> deleteHome(UUID uuid) {
@@ -82,13 +66,22 @@ public class HomeManager {
     }
 
     /**
-     * Result of a set-home attempt.
+     * What a set-home would cost, and the free-set counters used for messaging.
+     *
+     * @param usedFreeSets how many sets the player has already made
+     * @param freeSets     how many are free
+     * @param cost         what this set costs, 0 when it is still free
      */
-    public record SetHomeResult(boolean success, String messageKey, Map<String, String> replacements,
-                                double chargeAmount) {
-        public SetHomeResult(boolean success, String messageKey, Map<String, String> replacements) {
-            this(success, messageKey, replacements, 0);
+    public record SetHomePlan(int usedFreeSets, int freeSets, double cost) {
+
+        public boolean isCharged() {
+            return cost > 0;
+        }
+
+        /** Placeholders shared by every set-home outcome message. */
+        public Map<String, String> counters() {
+            return Map.of("used", String.valueOf(usedFreeSets + 1),
+                    "max", String.valueOf(freeSets));
         }
     }
 }
-

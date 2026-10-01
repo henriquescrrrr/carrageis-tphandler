@@ -23,14 +23,22 @@ public class DeathChestHook {
 
     private void hook() {
         try {
-            org.bukkit.plugin.Plugin dcPlugin = Bukkit.getPluginManager().getPlugin("DeathChest");
-            if (dcPlugin == null) { plugin.getLogger().info("[DeathChest] Plugin not found."); return; }
-            Method getApiMethod = dcPlugin.getClass().getMethod("getApi");
-            deathChestApi = getApiMethod.invoke(dcPlugin);
-            if (deathChestApi == null) { plugin.getLogger().warning("[DeathChest] getApi() null."); return; }
-            getDeathChestLocationMethod = deathChestApi.getClass().getMethod("getDeathChestLocation", UUID.class);
+            if (Bukkit.getPluginManager().getPlugin("DeathChest") == null) {
+                plugin.getLogger().info("[DeathChest] Plugin not found.");
+                return;
+            }
+            Class<?> apiClass = Class.forName("pt.henrique.deathchest.api.DeathChestAPI");
+            var registration = Bukkit.getServicesManager().getRegistration(apiClass);
+            if (registration == null || registration.getProvider() == null) {
+                plugin.getLogger().info("[DeathChest] API not registered in ServicesManager.");
+                return;
+            }
+            deathChestApi = registration.getProvider();
+            getDeathChestLocationMethod = apiClass.getMethod("getDeathChestLocation", UUID.class);
             available = true;
             plugin.getLogger().info("[DeathChest] Hooked successfully.");
+        } catch (ClassNotFoundException e) {
+            plugin.getLogger().info("[DeathChest] API not found on classpath.");
         } catch (NoSuchMethodException e) {
             plugin.getLogger().info("[DeathChest] Not compatible.");
         } catch (Exception e) {

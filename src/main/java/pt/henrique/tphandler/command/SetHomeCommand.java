@@ -1,11 +1,15 @@
 package pt.henrique.tphandler.command;
 
+import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import pt.henrique.tphandler.TPHandler;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class SetHomeCommand implements CommandExecutor {
 
@@ -27,22 +31,44 @@ public class SetHomeCommand implements CommandExecutor {
             return true;
         }
 
-        // Async set home
-        plugin.getHomeManager().setHome(player).thenAccept(result -> {
-            plugin.getServer().getScheduler().runTask(plugin, () -> {
-                if (result.success() && result.chargeAmount() > 0) {
-                    // Perform withdrawal on main thread
-                    boolean withdrawn = plugin.getEconomyManager().withdraw(player, result.chargeAmount());
-                    if (!withdrawn) {
-                        plugin.getLangManager().send(player, "not-enough-money",
-                                java.util.Map.of("cost",
-                                        plugin.getEconomyManager().format(result.chargeAmount())));
-                        return;
+        // Capture the location now: the plan below is resolved off the main thread,
+        // and the player can walk away before it comes back.
+        Location location = player.getLocation().clone();
+
+        plugin.getHomeManager().planSetHome(player.getUniqueId()).thenAccept(plan ->
+                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    if (!player.isOnline()) return;
+
+                    // Charge before writing. Committing first and charging afterwards
+                    // handed out a free home whenever the withdrawal failed in between.
+                    if (plan.isCharged() && !plugin.hasBypass(player, "tphandler.bypass.cost")) {
+                        if (!plugin.getEconomyManager().withdraw(player, plan.cost())) {
+                            plugin.getLangManager().send(player, "sethome-not-enough-money",
+                                    Map.of("max", String.valueOf(plan.freeSets()),
+                                            "cost", plugin.getEconomyManager().format(plan.cost())));
+                            return;
+                        }
                     }
-                }
-                plugin.getLangManager().send(player, result.messageKey(), result.replacements());
-            });
-        });
+
+                    boolean charged = plan.isCharged()
+                            && !plugin.hasBypass(player, "tphandler.bypass.cost");
+
+                    plugin.getHomeManager().commitSetHome(player.getUniqueId(), location)
+                            .thenRun(() -> plugin.getServer().getScheduler().runTask(plugin, () -> {
+                                if (!player.isOnline()) return;
+                                if (charged) {
+                                    Map<String, String> placeholders = new HashMap<>(plan.counters());
+                                    placeholders.put("cost",
+                                            plugin.getEconomyManager().format(plan.cost()));
+                                    plugin.getLangManager().send(player, "sethome-charged", placeholders);
+                                } else if (plan.isCharged()) {
+                                    // Cost bypassed
+                                    plugin.getLangManager().send(player, "sethome-success");
+                                } else {
+                                    plugin.getLangManager().send(player, "sethome-free", plan.counters());
+                                }
+                            }));
+                }));
 
         return true;
     }

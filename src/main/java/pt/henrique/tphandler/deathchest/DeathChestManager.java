@@ -368,7 +368,7 @@ public class DeathChestManager implements Listener {
                             plugin.getLangManager().send(player, "deathchest-cost-charged",
                                     Map.of("cost", plugin.getEconomyManager().format(cost)));
 
-                            startDeathChestTeleport(player, offer);
+                            startDeathChestTeleport(player, offer, cost);
                         });
                     });
                 });
@@ -377,24 +377,74 @@ public class DeathChestManager implements Listener {
             // No cost or bypass
             offer.setUsed(true);
             removeBossBar(uuid);
-            startDeathChestTeleport(player, offer);
+            startDeathChestTeleport(player, offer, 0);
         }
     }
 
-    private void startDeathChestTeleport(Player player, DeathChestOffer offer) {
+    /**
+     * Run the teleport for an offer that has already been claimed and paid for.
+     * <p>
+     * The offer is only consumed once the player has actually arrived. A refused
+     * teleport (another plugin cancelled {@code PlayerTeleportEvent}, the chunk
+     * could not be loaded) or a cancelled warmup releases the offer and refunds
+     * {@code chargedAmount}, so the player is never charged for a teleport that
+     * did not happen.
+     *
+     * @param chargedAmount what was withdrawn for this teleport, 0 when free or bypassed
+     */
+    private void startDeathChestTeleport(Player player, DeathChestOffer offer, double chargedAmount) {
+        UUID uuid = player.getUniqueId();
         int warmupSeconds = plugin.getConfig().getInt("deathchestTeleport.restrictions.warmupSeconds", 0);
 
         if (warmupSeconds > 0 && !plugin.hasBypass(player, "tphandler.bypass.warmup")) {
             // Use the teleport manager warmup system
-            plugin.getTeleportManager().startWarmup(player, offer.getChestLocation(), TeleportType.DEATHCHEST);
-        } else {
-            // Instant teleport
-            player.teleport(offer.getChestLocation());
-            plugin.getLangManager().send(player, "deathchest-teleported");
+            plugin.getTeleportManager().startWarmup(player, null, offer.getChestLocation(),
+                    TeleportType.DEATHCHEST,
+                    arrived -> {
+                        if (arrived) {
+                            activeOffers.remove(uuid);
+                        } else {
+                            releaseOffer(uuid, offer, chargedAmount);
+                        }
+                    });
+            return;
         }
 
-        // Clean up
-        activeOffers.remove(player.getUniqueId());
+        // Instant teleport
+        if (player.teleport(offer.getChestLocation())) {
+            plugin.getLangManager().send(player, "deathchest-teleported");
+            activeOffers.remove(uuid);
+        } else {
+            plugin.getLangManager().send(player, "teleport-failed");
+            releaseOffer(uuid, offer, chargedAmount);
+        }
+    }
+
+    /**
+     * Hand the one-time offer back and refund what was charged for it.
+     */
+    private void releaseOffer(UUID uuid, DeathChestOffer offer, double chargedAmount) {
+        offer.setUsed(false);
+        // The 10s expiry sweep drops used offers, so it may already have removed
+        // this one while it was claimed. Put it back unless it has genuinely expired.
+        if (!offer.isExpired()) {
+            activeOffers.putIfAbsent(uuid, offer);
+        }
+        if (chargedAmount <= 0) return;
+
+        plugin.getEconomyManager().depositAsync(uuid, chargedAmount, "DeathChest teleport refund")
+                .thenAccept(result -> Bukkit.getScheduler().runTask(plugin, () -> {
+                    Player p = Bukkit.getPlayer(uuid);
+                    if (!result.success()) {
+                        plugin.getLogger().warning("[DeathChest] Could not refund " + chargedAmount
+                                + " to " + uuid + " after a failed teleport.");
+                        return;
+                    }
+                    if (p != null && p.isOnline()) {
+                        plugin.getLangManager().send(p, "deathchest-refunded",
+                                Map.of("amount", plugin.getEconomyManager().format(chargedAmount)));
+                    }
+                }));
     }
 
     // ==================== Expiry Cleanup ====================

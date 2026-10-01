@@ -1,13 +1,13 @@
 name: TPHandler
 version: '${project.version}'
 main: pt.henrique.tphandler.TPHandler
-api-version: '1.21'
+api-version: "26.3"
 description: Professional teleport management plugin with warmup, dual economy (MultiBank/Vault), CombatLog and DeathChest integration.
 author: Henrique
 depend: []
 softdepend:
   - Vault
-  - CombatLog
+  - CombatLOG
   - MultiBank
   - DeathChest
   - PlayerSettings

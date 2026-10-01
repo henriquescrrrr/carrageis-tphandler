@@ -1,5 +1,6 @@
 package pt.henrique.tphandler.command;
 
+import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -51,14 +52,20 @@ public class HomeCommand implements CommandExecutor {
         }
 
         // Async: get home
-        plugin.getHomeManager().getHome(player.getUniqueId()).thenAccept(location -> {
+        plugin.getHomeManager().getHome(player.getUniqueId()).thenAccept(record -> {
             plugin.getServer().getScheduler().runTask(plugin, () -> {
-                if (location == null) {
+                if (!player.isOnline()) return;
+
+                if (record == null) {
                     plugin.getLangManager().send(player, "no-home-set");
                     return;
                 }
 
-                if (location.getWorld() == null) {
+                // Resolved here, on the main thread. Null means the world was
+                // removed or is not loaded, which is a different problem from
+                // never having set a home.
+                Location location = record.toLocation();
+                if (location == null) {
                     plugin.getLangManager().send(player, "home-world-not-found");
                     return;
                 }

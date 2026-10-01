@@ -105,17 +105,34 @@ public class DatabaseManager {
 
     // ==================== Home Methods ====================
 
-    public CompletableFuture<Location> getHome(UUID uuid) {
+    /**
+     * A stored home exactly as it sits in the table, world unresolved.
+     * <p>
+     * The world is deliberately NOT looked up here: this runs on the DB thread and
+     * {@link Bukkit#getWorld(String)} is main-thread state. Returning the raw row
+     * also lets the caller tell "no home set" (null record) apart from "the home's
+     * world is gone" (record with an unknown world name) — collapsing both to null
+     * made {@code home-world-not-found} unreachable and reported a removed or
+     * unloaded world as "you have not set a home".
+     */
+    public record HomeRecord(String world, double x, double y, double z, float yaw, float pitch) {
+
+        /** Resolve against the loaded worlds. Must be called on the main thread. */
+        public Location toLocation() {
+            World w = Bukkit.getWorld(world);
+            return w == null ? null : new Location(w, x, y, z, yaw, pitch);
+        }
+    }
+
+    public CompletableFuture<HomeRecord> getHome(UUID uuid) {
         return supplyDb(() -> {
             try (PreparedStatement ps = connection.prepareStatement(
                     "SELECT world, x, y, z, yaw, pitch FROM player_homes WHERE uuid = ?")) {
                 ps.setString(1, uuid.toString());
                 ResultSet rs = ps.executeQuery();
                 if (rs.next()) {
-                    String worldName = rs.getString("world");
-                    World world = Bukkit.getWorld(worldName);
-                    if (world == null) return null;
-                    return new Location(world,
+                    return new HomeRecord(
+                            rs.getString("world"),
                             rs.getDouble("x"),
                             rs.getDouble("y"),
                             rs.getDouble("z"),

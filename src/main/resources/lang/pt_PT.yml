@@ -32,6 +32,7 @@ warmup-cancelled-target-offline: "&cTeletransporte cancelado! O alvo ficou offli
 warmup-cancelled-target-combat: "&cTeletransporte cancelado! O alvo entrou em combate."
 warmup-countdown: "&eTeletransporte em &b{time}s&e..."
 warmup-teleported: "&aTeletransportado com sucesso!"
+teleport-failed: "&cO teletransporte falhou. O destino recusou."
 
 # Home
 no-home-set: "&cAinda não definiste uma home! Usa &e/sethome&c."
@@ -77,6 +78,7 @@ deathchest-offer: "&6☠ &eMorreste! Teletransportar para o teu &6DeathChest &ep
 deathchest-available: "&aO teu teletransporte para o DeathChest já está disponível! Usa &e{command} &a(expira em &e{minutes} min&a)."
 deathchest-teleported: "&aTeletransportado para o teu DeathChest!"
 deathchest-cost-charged: "&aForam-te cobrados &e{cost} &apelo teletransporte para o DeathChest."
+deathchest-refunded: "&aDevolvidos &e{amount}&a. O teletransporte para o DeathChest não aconteceu."
 deathchest-cannot-afford: "&cNão tens dinheiro suficiente para o teletransporte ao DeathChest! Custo: &e{cost}&c."
 deathchest-no-offer: "&cNão tens nenhuma oferta pendente de teletransporte ao DeathChest."
 deathchest-already-used: "&cJá usaste o teu teletransporte para o DeathChest."
